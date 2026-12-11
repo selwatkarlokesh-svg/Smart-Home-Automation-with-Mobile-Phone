@@ -2,8 +2,6 @@
 
 A simple IoT home automation prototype that lets you turn a room light and fan on or off from your phone using the Blynk app.
 
-# ESP32 Smart Home Relay Controller (Blynk IoT)
-
 A Wi-Fi-enabled Smart Home controller built with an **ESP32** and **Blynk IoT**. It lets you remotely toggle a **Light** and a **Fan** from the Blynk mobile or web dashboard, with boot-time relay protection and automatic cloud state synchronization.
 
 ## Features
