@@ -2,6 +2,67 @@
 
 A simple IoT home automation prototype that lets you turn a room light and fan on or off from your phone using the Blynk app.
 
+# ESP32 Smart Home Relay Controller (Blynk IoT)
+
+A Wi-Fi-enabled Smart Home controller built with an **ESP32** and **Blynk IoT**. It lets you remotely toggle a **Light** and a **Fan** from the Blynk mobile or web dashboard, with boot-time relay protection and automatic cloud state synchronization.
+
+## Features
+- **Remote Control:** Toggle two appliances from anywhere using the Blynk IoT app (`V0` and `V1`).
+- **Active-Low Boot Safety:** Initializes relay pins `HIGH` before setting them as `OUTPUT` to prevent relays from briefly clicking ON at power-up.
+- **Auto State Sync:** Automatically calls `Blynk.syncAll()` on connect/reconnect so physical relay states stay matched with the app after a power outage or Wi-Fi drop.
+- **Serial Diagnostics:** Logs connection status and relay state changes at `115200` baud.
+
+---
+
+## Hardware Requirements
+- ESP32 Development Board
+- 2-Channel 5V Relay Module (Active-LOW)
+- 5V Power Supply (USB or external)
+- Jumper wires
+
+> **⚠️ Safety Warning:** If connecting AC mains appliances (110V–240V) to the relay outputs, disconnect all power before wiring, enclose exposed terminals, and follow local electrical safety practices.
+
+---
+
+## Wiring Table
+
+| Relay Module Pin | ESP32 Pin | Device / Notes |
+| :--- | :--- | :--- |
+| `VCC` | `5V` (VIN) | Relay coils typically require 5V |
+| `GND` | `GND` | Common ground |
+| `IN1` | `GPIO 26` | Light (`V0`) — Active-LOW (`LOW` = ON) |
+| `IN2` | `GPIO 27` | Fan (`V1`) — Active-LOW (`LOW` = ON) |
+
+---
+
+## Blynk IoT Setup
+1. Create a new template in the [Blynk Console](https://blynk.cloud/) named **Smart Home** (Hardware: `ESP32`, Connection: `WiFi`).
+2. Under **Datastreams**, add two **Virtual Pin** datastreams:
+   - **Light:** Pin `V0`, Data Type `Integer`, Min `0`, Max `1`
+   - **Fan:** Pin `V1`, Data Type `Integer`, Min `0`, Max `1`
+3. Under **Web Dashboard** and/or the **Blynk Mobile App**, add two **Switch** widgets and link them to `V0` (Light) and `V1` (Fan).
+4. Add a new Device from your template and copy your `BLYNK_TEMPLATE_ID`, `BLYNK_TEMPLATE_NAME`, and `BLYNK_AUTH_TOKEN`.
+
+---
+
+## Required Libraries
+Install via the Arduino IDE Library Manager (**Sketch → Include Library → Manage Libraries**):
+- **Blynk** by Volodymyr Shymanskyy
+- `WiFi.h` *(included with the ESP32 Arduino core)*
+
+---
+
+## Setup & Upload
+1. Open the `.ino` file in the Arduino IDE.
+2. Replace the placeholder credentials at the top of the sketch:
+   ```cpp
+   #define BLYNK_TEMPLATE_ID   "YOUR_TEMPLATE_ID"
+   #define BLYNK_TEMPLATE_NAME "Smart Home"
+   #define BLYNK_AUTH_TOKEN    "YOUR_AUTH_TOKEN"
+
+   char ssid[] = "YOUR_WIFI_NAME";
+   char pass[] = "YOUR_WIFI_PASS";
+
 ## BUILT: What I Built
 * A small cardboard model house wired with a working light and ceiling fan.
 * Used an ESP32 board and a 2-channel 5V relay module to switch the devices safely.
